@@ -59,7 +59,7 @@ Several Google Drive links are load-bearing. If they sit in a graduating student
 ## Pre-launch
 
 - [x] All redirects from `information-architecture.md` in place — `public/_redirects`, checked on every PR by `tests/redirects.test.mjs` (2026-10-21). Many targets are pages not built yet
-- [ ] Every redirect tested in a browser once its target page exists, and again on `mcgillnus.ca` after the DNS move
+- [x] Every redirect tested once its target page exists, and again on `mcgillnus.ca` after the DNS move. All 29 passed on `mcgillnus.ca` 2026-12-26, checked with `curl`, not in a browser
 - [ ] `sitemap.xml` generated and valid
 - [x] Custom 404 page — `src/pages/404.astro` (2026-10-21)
 - [ ] Lighthouse: performance, accessibility, SEO, best practices all ≥95
@@ -72,28 +72,32 @@ Several Google Drive links are load-bearing. If they sit in a graduating student
 
 ## DNS cutover
 
+> **Done 2026-12-26.** The site is live at `mcgillnus.ca`. The records and the `www` rule are written down in `MAINTENANCE.md` → The domain and its DNS. What's still open is unticked below.
+
 > **Corrected 2026-09-29.** This section previously said "the domain is at GoDaddy… nameservers do not need to move." That was wrong, and it was the stated reason for choosing Netlify. GoDaddy is only the **registrar**; DNS is served by **Wix** (`ns4.wixdns.net`, `ns5.wixdns.net`). The current DNS therefore belongs to the subscription being cancelled, and **nameservers have to move regardless of host**. See `CLAUDE.md` decision 3.
 
 ### First, before touching anything
 
-- [ ] 🔴 **Renew the domain. It expires `2026-11-01`.** Confirm auto-renew is on and not tied to a graduating student's card.
-- [ ] **Record every existing DNS record before the move.** `dig` the zone and screenshot the Wix DNS panel. Once nameservers change, the old records are gone.
-- [ ] **The `MX` record is load-bearing:** `mcgillnus.ca` currently points mail at `mail.mcgillnus.ca` (`69.195.124.181`). Find out who uses it. If it is not recreated in Cloudflare, **club email silently stops** at cutover — and mail failures are much harder to notice than a website being down.
+- [x] Renew the domain. Registered until `2027-11-01` (checked 2026-12-23)
+- [ ] 🔴 **Confirm auto-renew is on** and not tied to a graduating student's card
+- [x] Record every existing DNS record before the move. Looked up by common names on 2026-12-23, which found the website and mail records. A record with an unusual name could have been missed
+- [ ] **The `MX` record is load-bearing:** `mcgillnus.ca` currently points mail at `mail.mcgillnus.ca` (`69.195.124.181`). Recreated in Cloudflare unchanged, with `mail`, `smtp`, `imap` and `pop` (checked 2026-12-26). **Still to find out: who uses it.** Mail failures are much harder to notice than a website being down.
 
 ### Then the move
 
-- [ ] Add `mcgillnus.ca` as a zone in Cloudflare; let it import existing records, then **check the import against your own list** — it misses records
-- [ ] Lower the TTL on existing records ~24h beforehand
-- [ ] Change nameservers at GoDaddy to the two Cloudflare gives you
-- [ ] Add `mcgillnus.ca` and `www.mcgillnus.ca` as custom domains on the Pages project (apex works via CNAME flattening, which is why the zone must be on Cloudflare)
-- [ ] Verify the certificate provisions for both apex and www
-- [ ] Confirm HTTPS redirect and www→apex (or apex→www — pick one and be consistent)
+- [x] Add `mcgillnus.ca` as a zone in Cloudflare; let it import existing records, then **check the import against your own list** — it misses records
+- [x] Lower the TTL on existing records ~24h beforehand. Skipped: the domain only showed an error page, so a slow switch cost nothing
+- [x] Change nameservers at GoDaddy to the two Cloudflare gives you
+- [x] Add `mcgillnus.ca` as a custom domain on the Pages project (apex works via CNAME flattening, which is why the zone must be on Cloudflare). `www` is a redirect rule instead
+- [x] Verify the certificate provisions for both apex and www
+- [x] Confirm HTTPS redirect and www→apex
+- [ ] Turn off Cloudflare's Email Address Obfuscation, so addresses still show with JavaScript off (`MAINTENANCE.md` → Troubleshooting). Found 2026-12-26
 - [ ] **Send a test email to the domain** after cutover, before assuming it worked
 - [ ] Keep the Wix site accessible at its `wixsite.com` URL for a few weeks as a fallback
 - [ ] Submit the new sitemap to Google Search Console
 - [ ] Update the link in the Instagram bio, TikTok, Facebook, and LinkedIn profiles
 
-**Do not cancel the Wix subscription until the new site has been live and stable for a month** — and be aware that cancelling it also removes the DNS that is serving the domain today, so the nameserver move must be complete and verified first.
+**Don't delete the Wix site or cancel its subscription until the new site has been live for a month** (2027-01-26) **and everything under "Extract from Wix" is saved.** The domain no longer depends on Wix, but those files do.
 
 ## Handover — the part that determines whether this survives
 
@@ -102,7 +106,7 @@ The dominant failure mode for a student club website is that it dies with the ac
 - [ ] **Pages CMS** installed on the repo by the NUS-owned GitHub account (not the developer's), with the current editors invited as collaborators and listed in `MAINTENANCE.md`
 - [ ] **"Protect main" ruleset** carried over after the repo transfer: PR + required `verify` check, force-push and deletion blocked, **Pages CMS on the bypass list** (check by saving one edit in the CMS)
 - [ ] **GitHub repo** transferred to an NUS-owned account or org. Forking from a personal repo is not sufficient; the canonical repo must be theirs.
-- [ ] **Cloudflare account** owned by an NUS account, holding both the Pages project and DNS, with the repo connected from there. *Partly done:* the account is `nus.nursing@mail.mcgill.ca` and holds the Pages project. DNS moves at cutover, and the GitHub connection follows the repo when it moves to an NUS-owned account
+- [ ] **Cloudflare account** owned by an NUS account, holding both the Pages project and DNS, with the repo connected from there. *Partly done:* the account is `nus.nursing@mail.mcgill.ca` and holds the Pages project and the DNS. The GitHub connection follows the repo when it moves to an NUS-owned account
 - [ ] **Domain** — confirm who holds the GoDaddy login and that renewal doesn't depend on one person's credit card. **A lapsed domain renewal is the single most likely way this site disappears.**
 - [ ] Editor's guide published as a Google Doc in the NUS-owned Drive, and linked from `MAINTENANCE.md` (see `content-schema.md`)
 - [ ] `MAINTENANCE.md` complete — every `_TODO_` filled in, especially the access inventory table and the repo tour. **Test it: hand the repo and this file to someone who wasn't involved and ask them to get it running locally and deploy a change.** If they can't, it isn't finished.

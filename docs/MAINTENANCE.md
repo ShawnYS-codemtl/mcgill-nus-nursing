@@ -1,6 +1,6 @@
 # MAINTENANCE
 
-**Last reviewed:** 2026-11-08
+**Last reviewed:** 2026-12-26
 **Maintained by:** _(role, not person — e.g. "Director of Logistics" or "NUS Webmaster")_
 
 ---
@@ -26,8 +26,8 @@ Fill this in and keep it accurate. Missing access is the most common reason a ha
 | GitHub repo | `ShawnYS-codemtl` — **the developer's personal account; must move to an NUS-owned account or org before launch** | _TODO_ | The code **and all the content** |
 | Pages CMS | Installed as a GitHub App by the account above (app id `866529`, also the ruleset's bypass entry) | Signs in with that GitHub account | The editor council members use |
 | Pages CMS collaborators | _TODO — list the current editors here_ | Managed inside Pages CMS, **not** in the repo | Who can edit |
-| Cloudflare account | `nus.nursing@mail.mcgill.ca` (NUS-owned) | _TODO — who holds the password_ | Hosting and builds (Pages project `mcgill-nus`, live at https://mcgill-nus.pages.dev). **DNS too, from launch** |
-| GoDaddy (domain) | _TODO_ | _TODO_ | `mcgillnus.ca`, and **renewal matters, see Landmines** |
+| Cloudflare account | `nus.nursing@mail.mcgill.ca` (NUS-owned) | _TODO — who holds the password_ | Hosting and builds (Pages project `mcgill-nus`), and DNS for `mcgillnus.ca` |
+| GoDaddy (domain) | _TODO_ | _TODO_ | The registration of `mcgillnus.ca`, paid until 2027-11-01. **Renewal matters, see Landmines** |
 | Editor's guide | _TODO — Google Doc in the NUS Drive_ | — | How council members publish |
 | Google Drive (linked PDFs) | _TODO_ | _TODO_ | Minutes, textbooks, financial aid docs |
 
@@ -392,9 +392,37 @@ Cloudflare renamed "Notifications" to **Alerts** in 2026. The direct link `https
 
 It's free.
 
+### The domain and its DNS
+
+`mcgillnus.ca` depends on two accounts. **GoDaddy** holds the registration, which is the yearly bill, and points the domain at Cloudflare's nameservers. **Cloudflare** holds the DNS records, which say where the site and the email are. Change records in Cloudflare; changing them in GoDaddy does nothing.
+
+None of this is in the repo, so this is the only written copy. Update it when you change a record:
+
+| Type | Name | Value | Proxy status | For |
+|---|---|---|---|---|
+| CNAME | `mcgillnus.ca` | `mcgill-nus.pages.dev` | Proxied | The site. Cloudflare makes this one when you add the custom domain |
+| A | `www` | `192.0.2.1` | Proxied | A dummy address, so the redirect rule below can catch `www` |
+| MX | `mcgillnus.ca` | `mail.mcgillnus.ca`, priority 0 | n/a | Email |
+| A | `mail` | `69.195.124.181` | **DNS only** | The mail server, at Bluehost |
+| CNAME | `smtp`, `imap`, `pop` | `mail.mcgillnus.ca` | **DNS only** | Email apps |
+
+The mail records must stay **DNS only** (grey cloud). Cloudflare's proxy carries web traffic, not email, so a proxied mail record stops email without any error on the site.
+
+`www` is sent to the main address by a rule under the domain's **Rules → Overview**, of type Redirect Rule:
+
+- **Request URL** (wildcard pattern): `http*://www.mcgillnus.ca/*`
+- **Target URL:** `https://mcgillnus.ca/${2}`
+- **Status code:** 301, with **Preserve query string** on
+
+When you save that rule, Cloudflare warns that it "may not apply to your traffic" and offers to create a DNS record for `http`. It misreads the `http*` as a hostname. Choose **Ignore and deploy rule anyway**.
+
+**To move DNS to another Cloudflare account:** add the domain there, enter the records above, then replace the nameservers in GoDaddy (**Domain Portfolio → mcgillnus.ca → DNS → Nameservers**) with the two that account gives you. Once the domain is active, add it to the Pages project under **Custom domains** and recreate the rule. Then send a test email.
+
+**To check when the registration ends:** `whois -h whois.cira.ca mcgillnus.ca`.
+
 ### If the Cloudflare project ever has to be recreated
 
-If the project is deleted, the account is lost, or the site moves to a new NUS account, these are the settings. Nothing else is stored in Cloudflare: no environment variables, no secrets.
+If the project is deleted, the account is lost, or the site moves to a new NUS account, these are the settings. The only other things stored in Cloudflare are the domain's DNS records and redirect rule (above) and the build-failure alert. There are no environment variables and no secrets.
 
 1. **Workers & Pages → Create application → the Pages tab.** Not the Workers tab. Cloudflare's create screen opens on Workers, which also offers "Import a repository", and a project made there is a Worker at a `.workers.dev` address. It won't appear in the Pages alert list, and it fails every build without extra config. This happened once (2026-10-19).
 2. **Import an existing Git repository**, then connect GitHub with access to **this repository only**.
@@ -410,8 +438,8 @@ If the project is deleted, the account is lost, or the site moves to a new NUS a
    | Root directory | blank |
    | Environment variables | none (the Node version comes from `.nvmrc`) |
 
-4. If the address comes out different, update `site` in `astro.config.mjs` to match, through a PR.
-5. Redo the build-failure alert (above). Once the domain has moved, re-add `mcgillnus.ca` as a custom domain.
+4. Add `mcgillnus.ca` under the project's **Custom domains**. If the account is new too, move the DNS first (above).
+5. Redo the build-failure alert (above).
 
 ### Once a year: check the repo size
 
@@ -440,7 +468,7 @@ When you change the repo structure, add a runbook entry, or hit a problem that t
 
 Four things that will actually take the site down. Understand these before changing anything near them.
 
-**1. The domain renewal.** `mcgillnus.ca` is registered with GoDaddy. If it lapses, the site vanishes and recovering the domain can be expensive or impossible. Make sure renewal is not tied to one student's credit card, and that the renewal notice goes to an address the council will still be reading in three years. This is the most likely way this project dies, and it has nothing to do with code.
+**1. The domain renewal.** `mcgillnus.ca` is registered with GoDaddy until **2027-11-01**. If it lapses, the site vanishes and recovering the domain can be expensive or impossible. Make sure renewal is not tied to one student's credit card, and that the renewal notice goes to an address the council will still be reading in three years. This is the most likely way this project dies, and it has nothing to do with code.
 
 **2. `src/content/` and `src/assets/uploads/` are the website.** They look like ordinary source folders, and the uploads folder in particular looks like something a tidy-minded developer might gitignore or "move to a CDN." Don't. Every post, page, council member and photo the council has ever written is in those two folders and nowhere else. A force-push, a careless `git reset`, or a "cleanup" PR is how this site loses years of content. History is your backup: if something disappears, `git log -- src/content/` finds it.
 
@@ -500,6 +528,9 @@ Four things that will actually take the site down. Understand these before chang
 | A page scrolls sideways on a phone, and every card in one list is too wide, or one homepage photo is much wider than the other | One card or photo caption holds a word or address too long for the column, and a grid column was changed from `minmax(0, 1fr)` to `1fr`. A `1fr` column never narrows past its longest word, so it widens every card in the list, or squeezes the photo beside it | Keep `minmax(0, …)` on `.card-list` in `src/styles/global.css`, on the council's two columns in `src/pages/about/council.astro`, and on `.gallery` in `src/pages/index.astro` |
 | A committee card is wider than the screen | A word in the committee's name is too long to fit beside the logo, and `min-width: 0` was removed from the name's `h2` in `src/components/CommitteeCard.astro`. Without it the name refuses to shrink below its longest word | Restore it. The name's last word still can't break, because it's held to its icon, so a committee whose name ends in one very long word needs a shorter name |
 | Someone with a bigger text size set in their browser sees the badge over the tabs, a tab sticking out past the page, or the sticky note's words spilling off it | A size around text in `src/components/Header.astro`, `Nav.astro` or `PostCard.astro` was changed back to fixed px, or the badge was taken out of the header's flow (`position: absolute`). Type is in rem, so it grows with the browser's text size, and a px box around it doesn't (`DESIGN.md`, the Larger Text Rule) | Keep those sizes in rem and the badge in the flow. To check, set Chrome's font size to Very large (Settings → Appearance), then look at the homepage and an inner page at 320 and 390 wide (DevTools device toolbar) and on a laptop. At the default size the page must look exactly as before |
+| Email at `mcgillnus.ca` stopped, but the site is fine | A mail record in Cloudflare was deleted, or its proxy (orange cloud) was turned on | Match the records to [The domain and its DNS](#the-domain-and-its-dns) |
+| `mcgillnus.ca` works but `www.mcgillnus.ca` doesn't load | The `www` redirect rule is off or gone, so visitors reach the dummy address behind it, or the `www` record isn't Proxied | Restore both, from [The domain and its DNS](#the-domain-and-its-dns) |
+| With JavaScript off, email addresses show as "[email protected]" on `mcgillnus.ca`, but not on `mcgill-nus.pages.dev` | Cloudflare's **Email Address Obfuscation**, on by default for a new domain. It hides addresses from spam bots and adds a script to every page with an address to show them again | In Cloudflare, open the domain, then **Security → Settings → Email Address Obfuscation → Off** |
 | Site loads but is unstyled | Build partially failed, or `src/styles/global.css` isn't imported by `src/layouts/Base.astro` any more | Check the Cloudflare deploy log first, always |
 
 **Always start with the Cloudflare Pages deploy log.** It answers most questions in under a minute, and the build prints a content summary each run: published and draft counts, anything it dropped and why, and which pages are overdue a read-through.

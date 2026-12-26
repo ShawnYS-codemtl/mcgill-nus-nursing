@@ -33,7 +33,7 @@ The jobs they arrive with:
 
 ## Product Purpose
 
-A public website for the McGill Nursing Undergraduate Society (NUS), the student-run representative body for undergraduates at McGill's Ingram School of Nursing. It replaces an aging Wix site at `nusnursing.wixsite.com/website`, live on the club's domain `mcgillnus.ca`.
+A public website for the McGill Nursing Undergraduate Society (NUS), the student-run representative body for undergraduates at McGill's Ingram School of Nursing. It replaces an aging Wix site at `nusnursing.wixsite.com/website`, and is live on the club's domain, `mcgillnus.ca`.
 
 The incumbent site fails in three specific, documented ways, and every requirement traces back to one of them:
 
@@ -61,7 +61,7 @@ Two things a neighbouring student-club site could not truthfully copy:
 - **Load-bearing external dependencies that stay external:** Google Drive (textbook PDFs, financial-aid documents, meeting minutes, the EN-FR dictionary, the by-laws PDF), Microsoft Forms (the student mistreatment report), Facebook (textbook marketplace), and the McGill listserv `nus.nursing@mail.mcgill.ca` for newsletter distribution.
 - **Newsletter distribution stays on McGill infrastructure.** A published post also renders an email-safe version an exec copies into the existing listserv. Running an independent subscriber list would put CASL obligations on a rotating student council for no marginal reach.
 - **Physical office:** 680 Rue Sherbrooke Ouest, Suite 1923, Montreal, QC, H3A 0B8. Office hours vary.
-- **Domain:** `mcgillnus.ca`, GoDaddy registrar. DNS is served by **Wix**, not GoDaddy — so a nameserver move is required no matter which host is used, and it moves to Cloudflare. **The domain expires 2026-11-01.** There is a live `MX` record that must survive the move or club email breaks.
+- **Domain:** `mcgillnus.ca`, registered at GoDaddy until 2027-11-01. DNS is on Cloudflare, in the same NUS-owned account as the site. Its mail records must survive any future move, or email at the domain breaks (`docs/MAINTENANCE.md` → The domain and its DNS).
 
 ### How decisions get made on this project
 
@@ -150,7 +150,7 @@ These are facts about the real data, not hypotheticals:
 
 **Real content, already inventoried** in `docs/content-inventory.md`: the full 2025–26 council roster (23 people with roles, programs, emails, role descriptions, and fun facts), all 15 resource entries with descriptions and links, 10 Get Involved entries, the Fees copy (NURF $5.00/semester non-opt-outable, established 1994; NUSF), office address, and both verbatim Indigenous-relations texts.
 
-**Assets that must be extracted before the Wix site is decommissioned** — Wix CDN URLs stop working when it comes down: the by-laws PDF (`mcgillnus.ca/_files/ugd/0a9b8d_6c6e7a950bb946b382f21e47eec111e3.pdf`), the NUS Council Structure diagram (PNG, ~1545×1996 — worth recreating as SVG or accessible HTML, since as a raster it is unreadable on mobile and invisible to screen readers), and the homepage gallery photos.
+**Assets that must be extracted before the Wix site is decommissioned** — Wix CDN URLs stop working when it comes down: the by-laws PDF (`nusnursing.wixsite.com/website/_files/ugd/0a9b8d_6c6e7a950bb946b382f21e47eec111e3.pdf`), the NUS Council Structure diagram (PNG, ~1545×1996 — worth recreating as SVG or accessible HTML, since as a raster it is unreadable on mobile and invisible to screen readers), and the homepage gallery photos.
 
 **Absences future work must not fabricate.** There are no testimonials, no metrics, no press, no case studies, and no membership numbers. There is no current sponsor roster — the existing Sponsors page is being archived (below), and its Evenko partnership events are dated 2024. Do not invent sponsor logos, student quotes, event attendance figures, or awards.
 
