@@ -123,4 +123,4 @@ Also serve a **404 page** offering search or the main sections. Wix generated UR
 - `sitemap.xml` via `@astrojs/sitemap`.
 - `<html lang="en">` set explicitly.
 - `Organization` and `NewsArticle` JSON-LD on the relevant page types.
-- Canonical URLs on `mcgillnus.ca`, not the Cloudflare Pages subdomain.
+- Canonical URLs on `mcgillnus.ca`, not the Cloudflare Pages subdomain. Done 2026-12-26: `src/layouts/Base.astro`, from `site` in `astro.config.mjs`.
