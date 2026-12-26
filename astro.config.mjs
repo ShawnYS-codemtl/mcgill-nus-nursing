@@ -7,10 +7,9 @@ import { decorativeFilenameAltsIntegration } from './src/lib/image-alt.mjs';
 // accessibility fix (src/lib/image-alt.mjs). Styling is plain CSS:
 // src/styles/global.css, plus scoped <style> blocks in components.
 //
-// `site` is the Cloudflare Pages preview subdomain. It becomes
-// https://mcgillnus.ca at DNS cutover — see docs/migration-checklist.md.
+// `site` is the address every page names as its canonical one (Base.astro).
 export default defineConfig({
-  site: 'https://mcgill-nus.pages.dev',
+  site: 'https://mcgillnus.ca',
   output: 'static',
   // Images pasted into a post's text arrive with their filename as alt text;
   // this treats them as decoration instead. See src/lib/image-alt.mjs.

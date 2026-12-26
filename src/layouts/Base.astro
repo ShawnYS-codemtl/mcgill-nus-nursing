@@ -42,7 +42,8 @@ const seasonScript = `{const s=new URLSearchParams(location.search).get('season'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {/* mcgill-nus.pages.dev serves the same pages; this tells search engines which address counts. */}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline set:html={seasonScript} />
     <Font cssVariable="--font-body" preload />

@@ -322,6 +322,14 @@ test('page headings become the anchors redirects point at, the way tests/redirec
   );
 });
 
+test('every page names its mcgillnus.ca address as the canonical one, and "Page not found" names none', () => {
+  for (const [file, html] of allHtml()) {
+    const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(([, href]) => href);
+    const expected = file === '404.html' ? [] : [`https://mcgillnus.ca/${file.replace(/index\.html$/, '')}`];
+    assert.deepEqual(canonicals, expected, file);
+  }
+});
+
 test('the nav and the "Page not found" page link only to pages that were built', () => {
   const built = (href) => pageExists(href.replace(/^\/|\/$/g, ''));
   const notFound = readFileSync(path.join(outDir, '404.html'), 'utf8');
