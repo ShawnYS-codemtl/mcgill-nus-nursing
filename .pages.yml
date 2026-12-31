@@ -28,6 +28,10 @@ media:
 # date field with today's date when an entry is created, so a new post would
 # arrive "pinned until today" and a new resource "verified today" without
 # anyone checking anything. tests/cms-contract.test.mjs enforces this.
+#
+# Collections editors can add to set `subfolders: false`, which takes away the
+# New folder button. The site reads only the files directly in each folder, so
+# an entry saved in a subfolder never shows, and the CMS can't delete a folder.
 
 content:
   # ---------------------------------------------------------------------------
@@ -35,6 +39,7 @@ content:
     label: News posts
     type: collection
     path: src/content/posts
+    subfolders: false
     format: yaml-frontmatter
     # The filename is the post's permanent key (CLAUDE.md decision 5a). It is
     # set once from the web address and never changes, even if the web address
@@ -166,6 +171,7 @@ content:
     label: Council
     type: collection
     path: src/content/council
+    subfolders: false
     format: yaml
     # Keyed by term and role, never by person: pages outlive people
     # (PRODUCT.md principle 4). e.g. 2026-2027-president.yml
@@ -239,6 +245,7 @@ content:
     label: Resources
     type: collection
     path: src/content/resources
+    subfolders: false
     format: yaml
     filename: "{primary}.yml"
     operations:
@@ -299,6 +306,7 @@ content:
     label: Committees & clubs
     type: collection
     path: src/content/committees
+    subfolders: false
     format: yaml-frontmatter
     filename: "{fields.slug}.md"
     operations:

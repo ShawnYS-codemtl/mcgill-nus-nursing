@@ -211,7 +211,7 @@ The requirement was "one post publishes to the web and generates the email." Spl
     - an email-only collaborator (no GitHub account) can sign in and edit;
     - CI passed on every CMS commit.
   - **Found and fixed:** date fields auto-filled today's date (now `default: ""`, enforced by the contract test); a large cover rendered at full width (now `image.layout: 'constrained'`, enforced by the build test).
-  - **Found, worked around:** no duplicate action, so the council rollover is entered by hand (runbook updated).
+  - **Found, worked around:** no duplicate action, so the council rollover is entered by hand (runbook updated). **Since added:** Pages CMS 3.0 (2026-12-01) has **Duplicate**, and the runbook uses it.
   - **Images inside post text (2026-10-20):** the CMS uploads a pasted image to `src/assets/uploads/` and writes a correct relative path, and it builds. But it sets the alt text to the **filename** (`image.png`) with no way for editors to change it. Fixed by treating such images as decorative (`src/lib/image-alt.mjs`, enforced by the build test), and steering meaningful photos to Cover image through the field help text.
   - **Watch for in step 5:** the trial post was first saved as a draft and didn't appear. Whether the **Published** toggle is easy to miss is exactly the hesitation step 5 exists to catch.
   - The `notion-phase0` branch stays as a record of the alternative; it is no longer the fallback plan.
