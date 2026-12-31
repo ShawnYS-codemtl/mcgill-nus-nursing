@@ -1,6 +1,8 @@
 ---
 title: Governance
-metaDescription: The NUS Constitution and by-laws, and the minutes of NUS Council meetings, which any nursing student may attend.
+metaDescription: >-
+  The NUS Constitution and by-laws, and the minutes of NUS Council meetings,
+  which any nursing student may attend.
 ---
 The NUS Constitution is a document that outlines the fundamental principles and established legislation according to which the NUS council is governed.
 
@@ -12,7 +14,7 @@ Students are welcome to consult the NUS Constitution and By-Laws which are avail
 - NUS Role and Governance By-Laws
 - NUS Financial By-Laws
 - NUS General Electoral By-Laws
-- NUS Committees & External Groups By-Laws
+- NUS Committees &amp; External Groups By-Laws
 - SSMU-NUS Memorandum of Agreement
 
 ## NUS Meeting Minutes
@@ -23,6 +25,7 @@ If you wish to attend a NUS council meeting, please contact [nus.nursing@mail.mc
 
 You can view the minutes below.
 
+- [Fall 2026](https://drive.google.com/drive/folders/1Pn2CGTiiEmptgMDh7ftTFr1oq-24O_T1?usp=sharing)
 - [Winter 2026](https://drive.google.com/drive/folders/1Cw5twEHaid68Y_iyBS5DUsXAq6XSI11Q?usp=drive_link)
 - [Fall 2025](https://drive.google.com/drive/folders/1ligchb6ErPD0NU3OxZbZIsdluSZJ-vd1?usp=drive_link)
 - [Winter 2025](https://drive.google.com/drive/folders/1zCQ-p19dxrawHwEf-PYvH0H8SGAtT6fc?usp=sharing)
