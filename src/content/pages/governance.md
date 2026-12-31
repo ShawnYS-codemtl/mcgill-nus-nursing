@@ -10,12 +10,11 @@ The NUS' Constitution and its by-laws are enforced by the NUS' President.
 
 Students are welcome to consult the NUS Constitution and By-Laws which are available below in PDF format.
 
-- NUS Constitution
-- NUS Role and Governance By-Laws
-- NUS Financial By-Laws
-- NUS General Electoral By-Laws
+- [NUS Constitution](https://drive.google.com/file/d/1giaJoAtKiK3JivYdU8BUx20aXlf9ntIG/view?usp=sharing)
+- [NUS Role and Governance By-Laws](https://drive.google.com/file/d/1v-rXl0xF3VvTW2yAeoejRF5SFFn_bUHb/view?usp=sharing)
+- [NUS Financial By-Laws](https://drive.google.com/file/d/1aYPotFQiIpUtzCourGVZ60OBbZD1ojUs/view?usp=sharing)
+- [NUS General Electoral By-Laws](https://drive.google.com/file/d/1XvzKJnXBVuPN-3rtoD1ByY8wAiwRSXrO/view?usp=sharing)
 - NUS Committees &amp; External Groups By-Laws
-- SSMU-NUS Memorandum of Agreement
 
 ## NUS Meeting Minutes
 
@@ -25,6 +24,7 @@ If you wish to attend a NUS council meeting, please contact [nus.nursing@mail.mc
 
 You can view the minutes below.
 
+- [Winter 2027](https://drive.google.com/drive/folders/1Wi_J8wSigf2FhE6rsvOn81QACAemSTqd?usp=sharing)
 - [Fall 2026](https://drive.google.com/drive/folders/1Pn2CGTiiEmptgMDh7ftTFr1oq-24O_T1?usp=sharing)
 - [Winter 2026](https://drive.google.com/drive/folders/1Cw5twEHaid68Y_iyBS5DUsXAq6XSI11Q?usp=drive_link)
 - [Fall 2025](https://drive.google.com/drive/folders/1ligchb6ErPD0NU3OxZbZIsdluSZJ-vd1?usp=drive_link)
