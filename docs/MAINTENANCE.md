@@ -74,8 +74,10 @@ src/
                          elections .astro serve /about/fees/ and so on: the
                          informational pages. Each names its file in
                          src/content/pages/ and does nothing else
-    about/council.astro  /about/council/: the council for the term in Site
-                         settings (or the newest term with entries)
+    about/council/[...term].astro  /about/council/: the council for the term in
+                         Site settings (or the newest term with entries).
+                         Also /about/council/2024-2025/ and so on, one page
+                         for each earlier term with entries
     contact.astro        /contact/, the fifth informational page
     resources/index.astro  /resources/, by category. Each heading's #anchor
                          is the resource's filename
@@ -131,7 +133,7 @@ src/
     links.ts             What counts as a safe link or a real email address,
                          for content and Site settings alike
     council-term.mjs     Which council term to show when Site settings names
-                         one with no entries yet
+                         one with no entries yet, and which terms are past
     season.mjs           The season and term label for a date. Base.astro
                          also inlines it into every page, to pick the season
                          from the visitor's date
@@ -162,7 +164,7 @@ tests/                   Run by `npm test` and by CI on every PR
                          the homepage, the five pages, the tabs, the window
                          scenes, the footer, the council, resources and
                          committees
-  council-term.test.mjs  The council term fallback
+  council-term.test.mjs  The council term fallback, and which terms are past
   season.test.mjs        Where each season starts, and the term labels
   contrast.test.mjs      Every colour pair the design uses passes WCAG AA,
                          read from src/styles/global.css
@@ -274,9 +276,9 @@ The single most predictable task. Happens every spring after elections. It is a 
 
 1. In **Council**, create one entry per position for the new term (e.g. `2026-2027`). Open the menu on last year's entry and choose **Duplicate**, then change **Term** before anything else: a copy saved with the old term shows up on the live council page as a second person in that role. Replace the name, program, photo, fun fact and email, and keep the role description where the role hasn't changed.
 2. Switch on **Position is vacant** for any position not yet filled. It renders a "position open" card instead of a blank person.
-3. **Do not delete last year's entries.** They become the Past Councils page.
-4. In **Site settings**, change **Current council term** to the new term. This is what flips the site over. Until you do it, the old council keeps showing. Doing it too early is safe: if the new term has no entries yet, the page keeps showing the newest term that has some, its heading names that term ("Council 2025–26"), and the build log says why (`src/lib/council-term.mjs`). It never shows an empty council.
-5. Wait two minutes and check `/about/council/`.
+3. **Do not delete last year's entries, or their photos in Media.** An entry whose photo is gone fails the build, so nothing new publishes. The entries become that year's page under **Past councils**, which the site builds by itself once step 4 is done. It leaves out emails, because a role address now reaches the new person.
+4. In **Site settings**, change **Current council term** to the new term. This is what flips the site over. Until you do it, the old council keeps showing and the new entries stay hidden, so do it once everyone is in. Doing it too early is safe: if the new term has no entries yet, the page keeps showing the newest term that has some, its heading names that term ("Council 2025–26"), and the build log says why (`src/lib/council-term.mjs`). It never shows an empty council.
+5. Wait two minutes and check `/about/council/`, and the link to last year's council at the end of it.
 
 Keep the `{role}.nus@mail.mcgill.ca` email convention. Cohort reps use personal McGill addresses; SSMU roles use `@ssmu.ca`.
 

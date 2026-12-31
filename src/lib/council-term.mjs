@@ -17,6 +17,19 @@ export function pickTerm(currentTerm, termsWithEntries) {
 }
 
 /**
+ * The terms before the one shown, newest first. A later term is left out: it's
+ * next year's council, still being entered.
+ * @param {string} shownTerm
+ * @param {Iterable<string>} termsWithEntries
+ */
+export function pastTerms(shownTerm, termsWithEntries) {
+  return [...new Set(termsWithEntries)]
+    .filter((term) => term < shownTerm)
+    .sort()
+    .reverse();
+}
+
+/**
  * "2025-2026" → "2025–26", for headings. Anything else is returned as it is.
  * @param {string} term
  */

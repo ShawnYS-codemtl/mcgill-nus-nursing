@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { formatTerm, pickTerm } from '../src/lib/council-term.mjs';
+import { formatTerm, pastTerms, pickTerm } from '../src/lib/council-term.mjs';
 
 test('the current term is shown when it has entries', () => {
   assert.deepEqual(pickTerm('2025-2026', ['2024-2025', '2025-2026', '2025-2026']), { term: '2025-2026', fallback: false });
@@ -16,6 +16,11 @@ test('a blank current term falls back to the newest term too', () => {
 
 test('no entries at all means nothing to show', () => {
   assert.equal(pickTerm('2025-2026', []), undefined);
+});
+
+test('past terms are the ones before the term shown, newest first, never a later one', () => {
+  assert.deepEqual(pastTerms('2025-2026', ['2023-2024', '2026-2027', '2025-2026', '2024-2025', '2024-2025']), ['2024-2025', '2023-2024']);
+  assert.deepEqual(pastTerms('2025-2026', ['2025-2026']), []);
 });
 
 test('a term is written the short way in headings, and anything unexpected is left alone', () => {

@@ -9,9 +9,12 @@ import Icon from './Icon.astro';
 
 interface Props {
   member: CouncilMember;
+  /** On a past council's page. Nobody can run for the seat now, and its email may reach someone else. */
+  past?: boolean;
 }
 
-const { data } = Astro.props.member;
+const { member, past = false } = Astro.props;
+const { data } = member;
 const funFact = !data.vacant && data.funFact;
 ---
 
@@ -19,9 +22,11 @@ const funFact = !data.vacant && data.funFact;
   <div class="head">
     {
       data.vacant ? (
-        <div class="frame" aria-hidden="true">
-          you?
-        </div>
+        !past && (
+          <div class="frame" aria-hidden="true">
+            you?
+          </div>
+        )
       ) : (
         data.photo && (
           <div class="photo">
@@ -34,7 +39,7 @@ const funFact = !data.vacant && data.funFact;
       <h3>{data.role}</h3>
       {
         data.vacant ? (
-          <p class="open">Position open</p>
+          <p class="open">{past ? 'Vacant' : 'Position open'}</p>
         ) : (
           <>
             {data.name && <p class="name">{data.name}</p>}
@@ -63,20 +68,21 @@ const funFact = !data.vacant && data.funFact;
     )
   }
   {
-    data.vacant ? (
-      <p class="run">
-        <a href={ROUTES.elections}>
-          How to run for council
-          <Icon name="arrow" />
-        </a>
-      </p>
-    ) : (
-      data.email && (
-        <p>
-          <EmailLink address={data.email} />
+    !past &&
+      (data.vacant ? (
+        <p class="run">
+          <a href={ROUTES.elections}>
+            How to run for council
+            <Icon name="arrow" />
+          </a>
         </p>
-      )
-    )
+      ) : (
+        data.email && (
+          <p>
+            <EmailLink address={data.email} />
+          </p>
+        )
+      ))
   }
 </li>
 

@@ -1,5 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { pickTerm } from './council-term.mjs';
+import { pastTerms, pickTerm } from './council-term.mjs';
 import { filenameAltImages } from './image-alt.mjs';
 import { emailAddress, isWebLink } from './links';
 import { getSettings } from './settings';
@@ -257,14 +257,22 @@ export interface Council {
   general: CouncilMember[];
 }
 
-async function loadCouncil(): Promise<Council | undefined> {
+export interface Councils {
+  /** The council at /about/council/. Undefined when no term has any entries. */
+  current: Council | undefined;
+  /** Every earlier term with entries, newest first. */
+  past: Council[];
+}
+
+async function loadCouncils(): Promise<Councils> {
   const published = (await getCollection('council')).filter((entry) => entry.data.published);
   const { currentTerm } = getSettings();
-  const picked = pickTerm(currentTerm, published.map((entry) => entry.data.term));
+  const terms = published.map((entry) => entry.data.term);
+  const picked = pickTerm(currentTerm, terms);
 
   if (!picked) {
     warn(`No council entries are shown on the site, so the council page says the council hasn't been posted yet.`);
-    return undefined;
+    return { current: undefined, past: [] };
   }
   if (picked.fallback) {
     warn(
@@ -275,8 +283,15 @@ async function loadCouncil(): Promise<Council | undefined> {
     );
   }
 
+  return {
+    current: councilOf(picked.term, published),
+    past: pastTerms(picked.term, terms).map((term) => councilOf(term, published)),
+  };
+}
+
+function councilOf(term: string, published: CouncilMember[]): Council {
   const members = published
-    .filter((entry) => entry.data.term === picked.term)
+    .filter((entry) => entry.data.term === term)
     .sort((a, b) => a.data.order - b.data.order || a.data.role.localeCompare(b.data.role))
     .map((entry) => {
       const data = { ...entry.data };
@@ -295,18 +310,18 @@ async function loadCouncil(): Promise<Council | undefined> {
     });
 
   return {
-    term: picked.term,
+    term,
     executive: members.filter((member) => member.data.council === 'Executive'),
     general: members.filter((member) => member.data.council === 'General'),
   };
 }
 
-let councilPending: Promise<Council | undefined> | undefined;
+let councilsPending: Promise<Councils> | undefined;
 
-/** The council to show at /about/council/. Undefined when no term has any entries. */
-export function getCouncil(): Promise<Council | undefined> {
-  councilPending ??= loadCouncil();
-  return councilPending;
+/** The council to show at /about/council/, and the ones before it. */
+export function getCouncils(): Promise<Councils> {
+  councilsPending ??= loadCouncils();
+  return councilsPending;
 }
 
 type ResourceEntry = CollectionEntry<'resources'>;

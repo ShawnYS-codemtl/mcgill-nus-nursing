@@ -145,7 +145,7 @@ The requirement was "one post publishes to the web and generates the email." Spl
 
 - `[Fast-follow]` **Electives explorer:** filterable/searchable table from an electives collection (likely Pages CMS's spreadsheet-style `datagrid`). Highest-value feature for students; deferred only because the source data needs cleanup first.
 - `[Fast-follow]` Email export view (`/news/[slug]/email`).
-- `[Fast-follow]` Past councils (same council collection, filtered by a different term — nearly free once the roster exists).
+- `[Fast-follow]` ~~Past councils (same council collection, filtered by a different term — nearly free once the roster exists).~~ **Built 2026-12-30**, see §12.
 - `[Fast-follow]` Meeting minutes index (links to Drive folders by term).
 - `[Fast-follow]` Events / calendar — **only if** a council member commits in writing to maintaining it. The current one died in 2024.
 - `[Fast-follow]` Site search via Pagefind.
@@ -515,3 +515,13 @@ The real homepage today: the 21st Century Fund leads, and the EN-FR dictionary i
 - **Every page names its `mcgillnus.ca` address as canonical** (`src/layouts/Base.astro`, from `site` in `astro.config.mjs`), because `mcgill-nus.pages.dev` still serves the same pages. `tests/build.test.mjs` checks every page.
 - **The DNS records and the `www` rule exist only in Cloudflare,** so `MAINTENANCE.md` → The domain and its DNS lists them.
 - **Not done:** a test email to the domain, the sitemap, and the rest of the Pre-launch and Handover lists in `docs/migration-checklist.md`.
+
+### Status — 2026-12-30, past councils
+
+**Each past council keeps its own page** (branch `feat/past-councils`). The council asked for an archive of 2025-2026 once 2026-2027 is up, and for a way to create pages. It didn't need one: every entry already has a term (decision 9), so decision 12a stands.
+
+- **Changing Current council term is the whole job.** The new council takes over `/about/council/`, and the previous one moves to `/about/council/2025-2026/`, linked under Past councils at the end of the council page. One route file builds both.
+- **A later term stays hidden,** so next year's council can be entered over several days before the switch.
+- **A past council shows no emails:** role addresses now reach someone else, and cohort reps used personal ones. An empty seat says "Vacant" and doesn't link to Elections.
+- **Folders are off in Pages CMS** (`subfolders: false`). An editor made one for the new council; the site ignores anything in a folder, and the CMS can't delete one.
+- **Not done:** the 2017–18 to 2024–25 rosters, which are still only on Wix (§9). Entered in **Council** with their terms, they would get pages the same way.
