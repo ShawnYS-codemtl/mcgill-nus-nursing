@@ -1,6 +1,6 @@
 # MAINTENANCE
 
-**Last reviewed:** 2026-12-26
+**Last reviewed:** 2026-12-30
 **Maintained by:** _(role, not person — e.g. "Director of Logistics" or "NUS Webmaster")_
 
 ---
@@ -272,7 +272,7 @@ Every spring, and whenever someone joins or leaves the council:
 
 The single most predictable task. Happens every spring after elections. It is a **Pages CMS** job, not a code job.
 
-1. In **Council**, create one entry per position for the new term (e.g. `2026-2027`). Fill in name, program, photo, role description, fun fact and email. Pages CMS has **no duplicate button** (checked 2026-10-14), so open last year's entry in a second tab and copy the role description across where the role hasn't changed.
+1. In **Council**, create one entry per position for the new term (e.g. `2026-2027`). Open the menu on last year's entry and choose **Duplicate**, then change **Term** before anything else: a copy saved with the old term shows up on the live council page as a second person in that role. Replace the name, program, photo, fun fact and email, and keep the role description where the role hasn't changed.
 2. Switch on **Position is vacant** for any position not yet filled. It renders a "position open" card instead of a blank person.
 3. **Do not delete last year's entries.** They become the Past Councils page.
 4. In **Site settings**, change **Current council term** to the new term. This is what flips the site over. Until you do it, the old council keeps showing. Doing it too early is safe: if the new term has no entries yet, the page keeps showing the newest term that has some, its heading names that term ("Council 2025–26"), and the build log says why (`src/lib/council-term.mjs`). It never shows an empty council.

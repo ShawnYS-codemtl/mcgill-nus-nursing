@@ -182,6 +182,19 @@ test('entry filenames are permanent keys, so the CMS cannot rename them', () => 
   }
 });
 
+test('editors cannot add folders, and no content sits in one', () => {
+  // The build reads only the files directly in each folder, so an entry in a
+  // subfolder is left off the site without a word. Pages CMS can't delete a
+  // folder either (found 2026-12-30, when an editor made one for a new council).
+  for (const entry of entries.filter((candidate) => candidate.type === 'collection')) {
+    if (entry.operations?.create !== false) {
+      assert.equal(entry.subfolders, false, `"${entry.name}" must set subfolders: false, or editors get a New folder button.`);
+    }
+    const folders = readdirSync(entry.path, { withFileTypes: true }).filter((item) => item.isDirectory());
+    assert.deepEqual(folders.map(({ name }) => name), [], `${entry.path} has a subfolder, and the site ignores everything in it.`);
+  }
+});
+
 test('site settings are valid, and every key in the file is editable', () => {
   const settingsEntry = entries.find((entry) => entry.name === 'settings');
   const settings = JSON.parse(readFileSync(settingsEntry.path, 'utf8'));
