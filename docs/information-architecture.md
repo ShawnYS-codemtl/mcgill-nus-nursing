@@ -99,7 +99,7 @@ The Wix site has been live for years and these URLs are indexed and linked from 
 | `/general-8` | `/resources/#student-mistreatment-policy` (the anchor is the resource's filename) |
 | `/general-8-1` | `/involved/equity-committee/` |
 | `/general-9` | `/news/21st-century-fund/` |
-| `/canadian-nursing-students-associati` | `/involved/cnsa/` |
+| `/canadian-nursing-students-associati` | `/involved/`, because the council hid the CNSA page on 2026-12-30 |
 | `/canadian-black-nurses-alliance-cbna` | `/involved/cbna/` |
 | `/swab-the-world` | `/involved/swab-the-world/` |
 | `/blank-page` | `/involved/social-committee/` |
