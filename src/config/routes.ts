@@ -19,6 +19,7 @@ export const ROUTES = {
   post: (slug: string) => `/news/${slug}/`,
   about: '/about/',
   council: '/about/council/',
+  pastCouncil: (term: string) => `/about/council/${term}/`,
   fees: '/about/fees/',
   governance: '/about/governance/',
   elections: '/about/elections/',

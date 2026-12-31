@@ -29,7 +29,7 @@ The site is **English only** — no locale prefixes, no language switcher. See `
 
 /about/                       About the NUS
 /about/council/               Current council roster
-/about/council/[term]/        Past council by term            [fast-follow]
+/about/council/[term]/        Past council by term
 /about/governance/            Constitution, by-laws, meeting minutes
 /about/elections/             Elections
 /about/fees/                  NUSF and NURF
@@ -82,7 +82,7 @@ The Wix site has been live for years and these URLs are indexed and linked from 
 | `/about` | `/about/` — **no rule**: Cloudflare adds the trailing slash itself, and a rule could loop |
 | `/constitution-by-laws` | `/about/governance/` |
 | `/nus-council` | `/about/council/` |
-| `/past-nus-councils` | `/about/council/` |
+| `/past-nus-councils` | `/about/council/#past-councils` (the list appears once a past term has entries; until then, the top of the page) |
 | `/nus-council-meetings` | `/about/governance/#nus-meeting-minutes` (the anchor is made from the heading *NUS Meeting Minutes* on the Governance page) |
 | `/ingram-school-of-nursing-ison` | `/resources/#ingram-school-of-nursing-ison` (the page became a resource) |
 | `/get-involved-1` | `/involved/` |

@@ -422,14 +422,35 @@ const card = (html, level, heading) => {
 test('the council page shows the current term only, Executive Council before General Council, each in order', () => {
   const html = read('about/council');
   assert.deepEqual(headings(html, 1), ['Council 2025–26'], 'the heading must name the term shown');
-  assert.deepEqual(headings(html, 2), ['Executive Council', 'General Council']);
+  assert.deepEqual(headings(html, 2), ['Executive Council', 'General Council', 'Past councils']);
   assert.deepEqual(headings(html, 3), ['President', 'Director of Logistics', 'U3 BScN Representative', 'U0 BScN Representative']);
 
   for (const [file, page] of allHtml()) {
-    assert.ok(!page.includes('OLD-TERM-MARKER'), `last year's council appears in ${file}`);
+    if (file !== 'about/council/2024-2025/index.html') assert.ok(!page.includes('OLD-TERM-MARKER'), `last year's council appears in ${file}`);
+    assert.ok(!page.includes('NEXT-TERM-MARKER'), `next year's council, still being entered, appears in ${file}`);
     assert.ok(!page.includes('UNPUBLISHED-COUNCIL-MARKER'), `a hidden council entry appears in ${file}`);
   }
   assert.doesNotMatch(log, /No council entries for/, 'the current term has entries, so there should be no fallback');
+});
+
+test('each earlier council gets its own page, linked newest first from the council page', () => {
+  const links = hrefs(read('about/council').match(/<section id="past-councils"[^>]*>([\s\S]*?)<\/section>/)[1].replaceAll(/<a [^>]*?href/g, '<a href'));
+  assert.deepEqual(links, ['/about/council/2024-2025/', '/about/council/2023-2024/']);
+  assert.ok(!pageExists('about/council/2026-2027'), 'next year\'s council has a page before its term is current');
+
+  const html = read('about/council/2024-2025');
+  assert.deepEqual(headings(html, 1), ['Council 2024–25']);
+  assert.deepEqual(headings(html, 2), ['Executive Council', 'General Council']);
+  assert.match(html, /OLD-TERM-MARKER/);
+  assert.match(main(html), /This council's term is over\.\s*<a href="\/about\/council\/"[^>]*>See the current council<\/a>/);
+});
+
+test('a past council shows no emails, and its empty seats don\'t ask anyone to run', () => {
+  const html = main(read('about/council/2024-2025'));
+  assert.doesNotMatch(html, /mailto:/, 'a role address reaches whoever holds the role now');
+  const vacant = card(html, 3, 'U0 BScN Representative');
+  assert.match(vacant, /Vacant/);
+  assert.doesNotMatch(vacant, /Position open|you\?|<a /);
 });
 
 test('a vacant position says it is open and links to Elections', () => {
@@ -467,7 +488,7 @@ test('resource categories come in a fixed order, and each resource heading\'s id
 });
 
 test('each "On this page" link on Council and Resources lands on the one section it names', () => {
-  for (const route of ['about/council', 'resources']) {
+  for (const route of ['about/council', 'about/council/2024-2025', 'resources']) {
     const html = read(route);
     const nav = html.match(/<nav aria-label="On this page"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(nav, `/${route}/ has no "On this page" links`);
@@ -571,7 +592,7 @@ test('a committee page shows its Instagram and email, and drops an email that is
 });
 
 test('the homepage, council, resources and Get Involved pages each have one <h1>, and no heading skips a level', () => {
-  for (const route of ['', 'about/council', 'resources', 'involved', 'involved/equity-committee', 'involved/logo-no-alt']) {
+  for (const route of ['', 'about/council', 'about/council/2024-2025', 'resources', 'involved', 'involved/equity-committee', 'involved/logo-no-alt']) {
     const levels = [...main(read(route)).matchAll(/<h([1-6])[\s>]/g)].map(([, level]) => Number(level));
     assert.equal(levels.filter((level) => level === 1).length, 1, `/${route}/ should have exactly one <h1>`);
     levels.reduce((previous, level) => {

@@ -215,7 +215,7 @@ The Land Acknowledgement and the Commitment to Truth & Reconciliation, last on t
 
 ### Council cards (`src/components/CouncilMember.astro`)
 
-The headshot, taped on, beside the role, name and program. Once that column would be narrower than 150px (a long role, or any card at 320), it wraps under the photo, so "Representative" never breaks mid-word. Below: "What this role does", then the handwritten "Fun fact!", then the email. **An open seat** shows a dashed empty frame saying "you?" (hidden from screen readers), "Position open", and a link to Elections.
+The headshot, taped on, beside the role, name and program. Once that column would be narrower than 150px (a long role, or any card at 320), it wraps under the photo, so "Representative" never breaks mid-word. Below: "What this role does", then the handwritten "Fun fact!", then the email. **An open seat** shows a dashed empty frame saying "you?" (hidden from screen readers), "Position open", and a link to Elections. **On a past council's page** there are no emails, and an open seat only says "Vacant", with no frame or link.
 
 ### Committee cards and pages (`CommitteeCard.astro`, `src/pages/involved/[slug].astro`)
 

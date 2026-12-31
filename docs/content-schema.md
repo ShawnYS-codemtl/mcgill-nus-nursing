@@ -93,17 +93,17 @@ In `.pages.yml` this collection has `create`, `rename` and `delete` all switched
 | `role` | Role | string | ✓ | |
 | `term` | Term | string | ✓ | `2026-2027`. Pattern-checked. |
 | `council` | Council | select | ✓ | `Executive` / `General` |
-| `vacant` | Position is vacant | boolean | | Renders a "position open" card linking to Elections. |
+| `vacant` | Position is vacant | boolean | | Renders a "position open" card linking to Elections. On a past council's page it only says "Vacant". |
 | `name` | Name | string | | Optional because of `vacant`. |
 | `program` | Program | string | | `U3 BScN`, `U2 BNI Online` |
-| `email` | Email | string | | Keep the `{role}.nus@mail.mcgill.ca` convention. A bare address or `mailto:` link; anything else is dropped with a build-log warning. |
+| `email` | Email | string | | Keep the `{role}.nus@mail.mcgill.ca` convention. A bare address or `mailto:` link; anything else is dropped with a build-log warning. Not shown on a past council's page. |
 | `photo` | Photo | image | | Optional; no photo means no image, not a placeholder. Shown cropped to 4:5 whatever its shape. Its alt text is empty, because the name beside it already says who it is. |
 | `roleDescription` | What this role does | text | | 1–3 sentences. |
 | `funFact` | Fun fact | text | | Keep this. It's why students read the page. |
 | `order` | Order | number | ✓ | Executive order is meaningful (President first). |
 | `published` | Show on the site | boolean | | Default `true`. |
 
-**Keyed by term and role, never by person.** The site shows the term named in Site settings → `currentTerm`. Past councils are the same collection filtered by a different term.
+**Keyed by term and role, never by person.** The site shows the term named in Site settings → `currentTerm`. Every earlier term with published entries gets its own page, `/about/council/<term>/`, listed under Past councils at the end of the council page. A later term stays hidden, so next year's council can be entered before the switch.
 
 **The page never goes empty.** If `currentTerm` has no published entries (an exec switched it before entering the new council), `/about/council/` shows the newest term that has some, and the build log says so. The heading always names the term shown ("Council 2025–26"). See `src/lib/council-term.mjs`.
 

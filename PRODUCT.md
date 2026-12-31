@@ -86,7 +86,7 @@ This has one sharp consequence. The riskiest assumption in the project — that 
 
 ### Confirmed fast-follow
 
-Electives explorer (filterable table — highest student value, deferred only because the source data needs cleanup), email export view at `/news/[slug]/email`, past councils, meeting minutes index, site search.
+Electives explorer (filterable table — highest student value, deferred only because the source data needs cleanup), email export view at `/news/[slug]/email`, meeting minutes index, site search.
 
 ### Explicitly out of scope — do not build
 

@@ -195,7 +195,7 @@ content:
         label: Term
         type: string
         required: true
-        description: For example 2026-2027. The site shows the term set in Site settings.
+        description: For example 2026-2027. The council page shows the term set in Site settings. Earlier terms move to Past councils, and later ones stay hidden.
         pattern:
           regex: "^[0-9]{4}-[0-9]{4}$"
           message: Use the form 2026-2027
@@ -417,7 +417,7 @@ content:
         label: Current council term
         type: string
         required: true
-        description: The council page shows members from this term. Change it once the new council is entered.
+        description: The council page shows members from this term. Change it once the whole new council is entered. The previous council then moves to its own page under Past councils.
         pattern:
           regex: "^[0-9]{4}-[0-9]{4}$"
           message: Use the form 2026-2027

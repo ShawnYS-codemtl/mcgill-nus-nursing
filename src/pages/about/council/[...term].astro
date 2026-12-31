@@ -1,0 +1,116 @@
+---
+// /about/council/ is the council for the term in Site settings. Each earlier
+// term with entries gets its own page, /about/council/2025-2026/, by itself.
+import Base from '../../../layouts/Base.astro';
+import CouncilMember from '../../../components/CouncilMember.astro';
+import JumpLinks from '../../../components/JumpLinks.astro';
+import { ROUTES } from '../../../config/routes';
+import { getCouncils, type Council } from '../../../lib/content';
+import { formatTerm } from '../../../lib/council-term.mjs';
+
+interface Props {
+  council: Council | undefined;
+  /** The councils to link to: every earlier one on /about/council/, none on a past council's page. */
+  past: Council[];
+}
+
+export async function getStaticPaths() {
+  const { current, past } = await getCouncils();
+  return [
+    { params: { term: undefined }, props: { council: current, past } },
+    ...past.map((council) => ({ params: { term: council.term }, props: { council, past: [] } })),
+  ];
+}
+
+const { council, past } = Astro.props;
+const isPast = Astro.params.term !== undefined;
+const heading = council ? `Council ${formatTerm(council.term)}` : 'Council';
+const sections = council
+  ? [
+      { id: 'executive-council', title: 'Executive Council', members: council.executive },
+      { id: 'general-council', title: 'General Council', members: council.general },
+    ].filter(({ members }) => members.length)
+  : [];
+const jumpLinks = sections.map(({ id, title }) => ({ id, label: title }));
+if (past.length) jumpLinks.push({ id: 'past-councils', label: 'Past councils' });
+---
+
+<Base
+  title={`${heading} — McGill NUS`}
+  description={
+    isPast
+      ? `Who was on the McGill Nursing Undergraduate Society ${heading.toLowerCase()}.`
+      : `Who's on the McGill Nursing Undergraduate Society ${heading.toLowerCase()}, and how to reach them.`
+  }
+>
+  <h1>{heading}</h1>
+  {
+    isPast && (
+      <p class="over">
+        This council's term is over. <a href={ROUTES.council}>See the current council</a>
+      </p>
+    )
+  }
+  {
+    council ? (
+      <>
+        <JumpLinks links={jumpLinks} />
+        {sections.map(({ id, title, members }) => (
+          <section id={id}>
+            <h2>{title}</h2>
+            <ul class="card-list">
+              {members.map((member) => (
+                <CouncilMember member={member} past={isPast} />
+              ))}
+            </ul>
+          </section>
+        ))}
+        {past.length > 0 && (
+          <section id="past-councils">
+            <h2>Past councils</h2>
+            <ul class="past">
+              {past.map(({ term }) => (
+                <li>
+                  <a href={ROUTES.pastCouncil(term)}>Council {formatTerm(term)}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    ) : (
+      <div class="card empty">
+        <p>This year's council hasn't been posted yet.</p>
+      </div>
+    )
+  }
+</Base>
+
+<style>
+  h1 {
+    margin: 0 0 16px;
+  }
+  h2 {
+    font: var(--text-title-md);
+  }
+  .over {
+    margin: 0 0 16px;
+  }
+  .past {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .past a {
+    display: inline-block;
+    padding: 4px 0;
+    font: var(--text-body-strong);
+  }
+  /* On laptops, two cards to a row, each as wide as on a phone. A row is as
+     tall as its taller card. */
+  @media (width >= 48rem) {
+    .card-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
