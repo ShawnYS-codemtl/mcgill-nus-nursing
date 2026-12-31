@@ -1,6 +1,6 @@
 ---
 title: "Nursing ENG-FR Medical Dictionary "
-published: false
+published: true
 date: 2026-12-30
 slug: en-fr-nursing-dictionary
 summary: View PDF here!!!
